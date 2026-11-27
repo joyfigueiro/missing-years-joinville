@@ -232,7 +232,7 @@ Figures (`figures/`, 300 dpi PNG):
 ## 6. Reproducing the analysis
 
 ```bash
-git clone https://github.com/<user>/missing-years-joinville.git
+git clone https://github.com/joyfigueiro/missing-years-joinville.git
 cd missing-years-joinville
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
