@@ -1,0 +1,6 @@
+# Raw microdata is never committed (see data/README.md)
+data/derived/_female_gynae_cancer_deaths.parquet
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store

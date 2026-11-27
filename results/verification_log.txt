@@ -1,0 +1,24 @@
+Numerical consistency audit — 06_verify.py
+==============================================================================
+check                                                         value       expected  ok
+----------------------------------------------------------------------------------------
+breast/JOINVILLE: pooled == sum(annual)                         342            342  True
+breast/SC: pooled == sum(annual)                               3755           3755  True
+breast/BRAZIL: pooled == sum(annual)                          96081          96081  True
+cervix/JOINVILLE: pooled == sum(annual)                          92             92  True
+cervix/SC: pooled == sum(annual)                               1209           1209  True
+cervix/BRAZIL: pooled == sum(annual)                          34918          34918  True
+breast/JOINVILLE: extract == table                              342            342  True
+cervix/JOINVILLE: extract == table                               92             92  True
+breast/JOINVILLE: YPLL-70 recompute                          3914.0         3914.0  True
+cervix/JOINVILLE: YPLL-70 recompute                          1517.0         1517.0  True
+JOINVILLE: age groups == published female total              313326         313326  True
+SC: age groups == published female total                    3859258        3859258  True
+BRAZIL: age groups == published female total              104548325      104548325  True
+Brazil breast deaths 2020-24 within 90k-105k                  96081       90k-105k  True
+Brazil cervical deaths 2020-24 within 30k-40k                 34918        30k-40k  True
+all ages 0-115                                                 14.0          114.0  True
+----------------------------------------------------------------------------------------
+RESULT: ALL CHECKS PASSED (16/16)
+
+exit_code=0
