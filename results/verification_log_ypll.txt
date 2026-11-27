@@ -1,0 +1,27 @@
+Numerical consistency audit - 08_verify_ypll_reference_ages.py
+============================================================================================================
+check                                                                                value                expected  ok
+------------------------------------------------------------------------------------------------------------
+max |recomputed - published| YPLL over all 36 cells (years)                            0.0                    0.05  True
+max |both - (breast + cervix)| (years)                                                 0.0                    0.05  True
+YPLL strictly increasing in reference age (all 9 series)                              True                    True  True
+max % deviation vs per-record microdata YPLL                                         0.725                     1.0  True
+n validation rows                                                                        6                       6  True
+max spread of Joinville/Brazil ratio across R (breast, cervix)                      0.0208                    0.05  True
+JOINVILLE female person-years                                                      1566979                 1566979  True
+JOINVILLE: person-years in results == population table                             1566979                 1566979  True
+SC: person-years in results == population table                                   19301501                19301501  True
+BRAZIL: person-years in results == population table                              522755855               522755855  True
+JOINVILLE breast: deaths table == results                                              342                     342  True
+JOINVILLE cervix: deaths table == results                                               92                      92  True
+JOINVILLE both: deaths table == results                                                434                     434  True
+rounding 78.34->78 adds <2% of YPLL                                                  1.613                     2.0  True
+C55 inclusion uplift on combined YPLL-78 (%)                                          3.68                     3.7  True
+figure PNG valid, >=2800px wide, ~300dpi                              2872x1421px @ 300dpi      2800x1300+ @300dpi  True
+exists: results/ypll_reference_age_sensitivity.csv                                    True                    True  True
+exists: results/ypll_reference_age_diagnostics.csv                                    True                    True  True
+exists: results/ypll_joinville_reference_ages.csv                                     True                    True  True
+exists: results/ypll_reference_age_methodology.md                                     True                    True  True
+exists: figures/fig5_ypll_reference_ages.png                                          True                    True  True
+------------------------------------------------------------------------------------------------------------
+RESULT: ALL CHECKS PASSED (21/21)

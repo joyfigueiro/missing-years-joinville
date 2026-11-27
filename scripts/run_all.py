@@ -9,8 +9,12 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STEPS_FULL = ["01_fetch_sim.py", "02_fetch_population.py", "03_rates.py",
-              "04_premature_ypll.py", "05_figures.py", "06_verify.py"]
-STEPS_CACHED = ["03_rates.py", "04_premature_ypll.py", "05_figures.py", "06_verify.py"]
+              "04_premature_ypll.py", "05_figures.py", "06_verify.py",
+              # YPLL reference-age sensitivity (steps 7-8 run on the published
+              # age-group aggregates only, so they need no microdata)
+              "07_ypll_reference_ages.py", "08_verify_ypll_reference_ages.py"]
+STEPS_CACHED = ["03_rates.py", "04_premature_ypll.py", "05_figures.py", "06_verify.py",
+                "07_ypll_reference_ages.py", "08_verify_ypll_reference_ages.py"]
 
 
 def main() -> int:

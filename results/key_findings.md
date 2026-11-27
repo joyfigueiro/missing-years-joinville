@@ -59,3 +59,46 @@ adjustment first.
 Whether Joinville's breast cancer excess is driven by higher **incidence** or
 lower **survival** — that requires a population-based cancer registry, not
 mortality data. This is the decisive next step for the Missing Years project.
+
+---
+
+# Addendum A — YPLL reference-age sensitivity (70 / 75 / 78 / 80)
+
+Everything above is unchanged. This addendum recomputes YPLL for four reference
+ages and tests whether the conclusions survive. Full note:
+`results/ypll_reference_age_methodology.md`.
+
+## Joinville, 2020–2024
+
+| $R$ | Breast | Cervical | **Combined** | Per 1,000 women | Per death | % breast $<R$ | % cervical $<R$ |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 70 | 3,925 | 1,528 | **5,453** | 3.48 | 12.56 | 67.3 | 82.6 |
+| 75 | 5,183 | 1,926 | **7,109** | 4.54 | 16.38 | 77.8 | 89.1 |
+| **78** | 6,010 | 2,178 | **8,188** | 5.23 | 18.87 | 82.0 | 92.4 |
+| 80 | 6,585 | 2,351 | **8,936** | 5.70 | 20.59 | 84.8 | 94.6 |
+
+$R = 78$ is the locally contextualised reference, from the Atlas of Human
+Development in Brazil estimate of life expectancy at birth for Joinville in 2010
+(78.34 years).
+
+## Three messages
+
+1. **The earlier result reproduces.** Recomputing YPLL-70 from the published
+   age-group aggregates gives 5,453 years against the 5,431 reported from the
+   microdata — a +0.41 % difference. The published numbers are re-derivable from
+   what is committed here.
+
+2. **The reference age moves the level, not the story.** Going from 70 to 78
+   raises the combined total by **+50 %** (breast +53 %, cervical +43 %). But the
+   Joinville/Brazil ratio barely moves across the whole 70–80 range — breast
+   1.261 → 1.240, cervical 0.939 → 0.934, a spread under 2 %. Joinville's breast
+   excess and cervical deficit are in the data, not in the metric.
+
+3. **78 is defensible for communication, not for the primary analysis.** It is a
+   *both-sex* life expectancy applied to *female* deaths, anchored to *2010* but
+   applied to *2020–2024*, and — most importantly — it is life expectancy **at
+   birth**, a quantity dominated by infant mortality and the wrong benchmark for
+   a woman dying of breast cancer at 58. The correct benchmark is remaining life
+   expectancy at the age of death, which is higher; using 78 therefore
+   **understates** the years actually lost. Recommended: YPLL-70 as primary,
+   YPLL-78 as the Missing Years headline, SEYLL as the next step.

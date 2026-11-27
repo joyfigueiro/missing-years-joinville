@@ -1,0 +1,16 @@
+diagnostic,cause,geography,parameter,ypll_years,deaths,reference_ypll,abs_diff,pct_diff
+validation_vs_microdata,breast,JOINVILLE,70.0,3925.0,342,3914.0,11.0,0.281
+validation_vs_microdata,breast,JOINVILLE,75.0,5183.0,342,5173.0,10.0,0.193
+validation_vs_microdata,cervix,JOINVILLE,70.0,1528.0,92,1517.0,11.0,0.725
+validation_vs_microdata,cervix,JOINVILLE,75.0,1926.0,92,1914.0,12.0,0.627
+validation_vs_microdata,both,JOINVILLE,70.0,5453.0,434,5431.0,22.0,0.405
+validation_vs_microdata,both,JOINVILLE,75.0,7109.0,434,7087.0,22.0,0.31
+rounding_78.34_to_78,breast,JOINVILLE,78.34,6106.8,342,6009.8,97.0,1.613
+rounding_78.34_to_78,cervix,JOINVILLE,78.34,2207.2,92,2178.0,29.2,1.343
+rounding_78.34_to_78,both,JOINVILLE,78.34,8314.0,434,8187.8,126.2,1.541
+C55_sensitivity,breast,JOINVILLE,78.0,6009.8,342,,,
+C55_sensitivity,breast_plus_C55,JOINVILLE,78.0,6311.2,362,,,
+C55_sensitivity,cervix,JOINVILLE,78.0,2178.0,92,,,
+C55_sensitivity,cervix_plus_C55,JOINVILLE,78.0,2479.4,112,,,
+C55_sensitivity,both,JOINVILLE,78.0,8187.8,434,,,
+C55_sensitivity,both_plus_C55,JOINVILLE,78.0,8489.2,454,,,

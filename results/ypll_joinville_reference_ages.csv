@@ -1,0 +1,5 @@
+reference_age,ypll_years_breast,ypll_years_cervix,ypll_years_both,ypll_per_1000_women_breast,ypll_per_1000_women_cervix,ypll_per_1000_women_both,ypll_per_death_breast,ypll_per_death_cervix,ypll_per_death_both,pct_deaths_before_reference_breast,pct_deaths_before_reference_cervix,pct_deaths_before_reference_both
+70,3925.0,1528.0,5453.0,2.5,0.98,3.48,11.48,16.61,12.56,67.25,82.61,70.51
+75,5183.0,1926.0,7109.0,3.31,1.23,4.54,15.16,20.93,16.38,77.78,89.13,80.18
+78,6009.8,2178.0,8187.8,3.84,1.39,5.23,17.57,23.67,18.87,81.99,92.39,84.19
+80,6585.0,2351.0,8936.0,4.2,1.5,5.7,19.25,25.55,20.59,84.8,94.57,86.87
