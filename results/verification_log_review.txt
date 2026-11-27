@@ -1,0 +1,105 @@
+==============================================================================
+1. Re-derivation of the pooled 2020-2024 age-standardised rates
+==============================================================================
+   Source: data/derived/deaths_by_geography_cause_year_age.csv (committed)
+
+   breast  JOINVILLE  recomputed  17.290 (SE 0.938) | published  17.290 (SE 0.938)
+   breast  SC         recomputed  14.746 (SE 0.242) | published  14.746 (SE 0.242)
+   breast  BRAZIL     recomputed  13.795 (SE 0.045) | published  13.795 (SE 0.045)
+   cervix  JOINVILLE  recomputed   4.747 (SE 0.496) | published   4.747 (SE 0.496)
+   cervix  SC         recomputed   4.959 (SE 0.144) | published   4.959 (SE 0.144)
+   cervix  BRAZIL     recomputed   5.304 (SE 0.029) | published   5.304 (SE 0.029)
+
+   Note: published death counts exceed the age-group totals by 0-4 records,
+   which are the deaths with unknown age excluded from age-standardisation.
+
+==============================================================================
+2. Geography contrasts - log rate-ratio z-tests
+==============================================================================
+   RR = ASR_Joinville / ASR_comparator; Var(log RR) = (SE1/ASR1)^2 + (SE2/ASR2)^2.
+   Intervals on the two rates are NOT used as a test.
+
+   breast  Joinville vs SC     : RR 1.173 (95% CI 1.049-1.310), z=+2.808, p=0.004984  -> significant
+   breast  Joinville vs BRAZIL : RR 1.253 (95% CI 1.127-1.394), z=+4.155, p=3.252e-05  -> significant
+   cervix  Joinville vs SC     : RR 0.957 (95% CI 0.774-1.184), z=-0.403, p=0.687  -> NOT significant
+   cervix  Joinville vs BRAZIL : RR 0.895 (95% CI 0.729-1.099), z=-1.060, p=0.289  -> NOT significant
+
+==============================================================================
+3. Indirect standardisation - observed vs expected at Brazil's age-specific rates
+==============================================================================
+   Expected deaths = sum_a (Brazil deaths_a / Brazil pop_a) * local pop_a.
+   Confidence limits are exact Poisson limits on the observed count.
+
+   breast  JOINVILLE  observed   342 vs expected   271.4 ( +70.6)  SMR 1.260 (95% CI 1.130-1.401)  -> significant
+   breast  SC         observed  3755 vs expected  3499.0 (+256.0)  SMR 1.073 (95% CI 1.039-1.108)  -> significant
+   cervix  JOINVILLE  observed    92 vs expected   102.0 ( -10.0)  SMR 0.902 (95% CI 0.727-1.106)  -> NOT significant
+   cervix  SC         observed  1209 vs expected  1291.9 ( -82.9)  SMR 0.936 (95% CI 0.884-0.990)  -> significant
+
+==============================================================================
+4. Time trends in the annual age-standardised series (2020-2024)
+==============================================================================
+   Weighted least squares of log(ASR) on year, weights 1/(SE/ASR)^2.
+   Slope is reported as an annual percentage change (APC).
+   With five annual points these tests have low power; a non-significant
+   slope means 'no detectable trend', not 'no trend'.
+
+   breast  JOINVILLE  APC  -2.22%/yr (95% CI  -9.40 to  +5.54), p=0.6052
+   breast  SC         APC  +4.87%/yr (95% CI  +3.08 to  +6.70), p=0.0125
+   breast  BRAZIL     APC  +3.63%/yr (95% CI  +2.82 to  +4.45), p=0.0030
+
+   cervix  JOINVILLE  APC +14.52%/yr (95% CI  -2.48 to +34.48), p=0.1968
+   cervix  SC         APC  +5.33%/yr (95% CI  +3.53 to  +7.15), p=0.0097
+   cervix  BRAZIL     APC  +2.86%/yr (95% CI  +2.00 to  +3.72), p=0.0071
+
+   Does Joinville's excess over Brazil change over time?
+   Poisson GLM: deaths ~ year + offset(log expected at Brazil rates).
+
+   breast  annual SMR: 2020:1.31, 2021:1.32, 2022:1.48, 2023:1.13, 2024:1.08
+   breast  trend in the excess -5.2%/yr (95% CI -12.1 to +2.1), p=0.1603
+   cervix  annual SMR: 2020:0.53, 2021:1.05, 2022:0.98, 2023:0.75, 2024:1.17
+   cervix  trend in the excess +11.6%/yr (95% CI -3.6 to +29.2), p=0.1411
+
+==============================================================================
+5. YPLL - exact per-record values vs aggregate approximation
+==============================================================================
+   'Exact'  = computed on individual SIM records (step 4), reference ages 70/75 only.
+   'Approx' = computed here from the published 5-year age-group table under
+              a uniform within-bin age distribution. Required for 78/80,
+              because the per-record extract is not redistributed.
+
+   breast  R=70: exact   3914.0  approximate   3925.0  diff  +11.0 (+0.28%)
+   breast  R=75: exact   5173.0  approximate   5183.0  diff  +10.0 (+0.19%)
+   breast  R=78:   6009.8 yr (approximate only - no per-record value at this R)
+   breast  R=80:   6585.0 yr (approximate only - no per-record value at this R)
+
+   cervix  R=70: exact   1517.0  approximate   1528.0  diff  +11.0 (+0.73%)
+   cervix  R=75: exact   1914.0  approximate   1926.0  diff  +12.0 (+0.63%)
+   cervix  R=78:   2178.0 yr (approximate only - no per-record value at this R)
+   cervix  R=80:   2351.0 yr (approximate only - no per-record value at this R)
+
+   both    R=70: exact   5431.0  approximate   5453.0  diff  +22.0 (+0.41%)
+   both    R=75: exact   7087.0  approximate   7109.0  diff  +22.0 (+0.31%)
+   both    R=78:   8187.8 yr (approximate only - no per-record value at this R)
+   both    R=80:   8936.0 yr (approximate only - no per-record value at this R)
+
+==============================================================================
+CHECK SUMMARY - 09_review_tests.py
+==============================================================================
+check                                                             value     expected  ok
+------------------------------------------------------------------------------------------
+breast/JOINVILLE: ASR re-derived from aggregates                  17.29        17.29  True
+breast/SC: ASR re-derived from aggregates                         14.75       14.746  True
+breast/BRAZIL: ASR re-derived from aggregates                     13.79       13.795  True
+cervix/JOINVILLE: ASR re-derived from aggregates                   4.75        4.747  True
+cervix/SC: ASR re-derived from aggregates                          4.96        4.959  True
+cervix/BRAZIL: ASR re-derived from aggregates                       5.3        5.304  True
+breast/JOINVILLE: unknown-age records (aggregate vs published)            0         0-10  True
+breast/SC: unknown-age records (aggregate vs published)               0         0-10  True
+breast/BRAZIL: unknown-age records (aggregate vs published)            4         0-10  True
+cervix/JOINVILLE: unknown-age records (aggregate vs published)            0         0-10  True
+cervix/SC: unknown-age records (aggregate vs published)               0         0-10  True
+cervix/BRAZIL: unknown-age records (aggregate vs published)            1         0-10  True
+YPLL increases with the reference age (all 3 causes)               True         True  True
+both == breast + cervix (max abs error, years)                      0.0         0.05  True
+worst |approx - exact| deviation (%)                              0.725          1.0  True
+------------------------------------------------------------------------------------------

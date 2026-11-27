@@ -29,6 +29,14 @@ This is exact for any bin lying entirely below $R$ and is the correct
 expectation for bins that straddle $R$ — in practice only the 75–79 bin
 straddles $R = 78$. Bins entirely above $R$ contribute zero.
 
+**Which numbers are exact and which are approximate.** The headline YPLL-70 of
+**5,431 years** is the **exact** value, computed record by record in step 4 and
+reported in `results/premature_mortality_ypll.csv`. Everything in §2 below is the
+**approximate** age-group estimate, including its 5,453 representation of the same
+quantity. The two are never mixed in one table without a label; the reconciliation
+is in `results/ypll_exact_vs_approximate.csv`. Reference ages 78 and 80 exist **only**
+as approximations, because the per-record extract is not redistributed.
+
 **Validation against the individual-level data.** Step 4 computed YPLL on the
 SIM microdata record by record. Recomputing it from the published age groups
 reproduces those values to within **0.2–0.7 %**:
@@ -51,6 +59,8 @@ without adjustments.
 ---
 
 ## 2. Results for the four reference ages — Joinville, 2020–2024
+
+*All values in this section are the **approximate** age-group estimate. See §1.*
 
 | $R$ | Breast YPLL | Cervical YPLL | Both YPLL | Both per 1,000 women | Both per death | % breast deaths $<R$ | % cervical deaths $<R$ |
 |---:|---:|---:|---:|---:|---:|---:|---:|

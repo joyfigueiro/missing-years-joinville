@@ -1,0 +1,13 @@
+cause,reference_age,ypll_exact,ypll_approximate,difference,pct_difference
+breast,70,3914.0,3925.0,11.0,0.281
+breast,75,5173.0,5183.0,10.0,0.193
+breast,78,,6009.8,,
+breast,80,,6585.0,,
+cervix,70,1517.0,1528.0,11.0,0.725
+cervix,75,1914.0,1926.0,12.0,0.627
+cervix,78,,2178.0,,
+cervix,80,,2351.0,,
+both,70,5431.0,5453.0,22.0,0.405
+both,75,7087.0,7109.0,22.0,0.31
+both,78,,8187.8,,
+both,80,,8936.0,,

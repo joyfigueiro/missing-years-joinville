@@ -16,6 +16,7 @@ time by `scripts/01_fetch_sim.py` and are excluded from version control.
 | Unit of observation | One record per death (declaração de óbito) |
 | Licence | Open government data (Ministry of Health open data policy) |
 | Retrieved | November 2026 |
+| Note | `scripts/01_fetch_sim.py` uses the PySUS `pysus.online_data.SIM.download` interface (PySUS <= 0.2.x), while `requirements.txt` pins `pysus>=1.0`. If the download fails on a fresh install, pin PySUS to the matching version or adapt the import to the current `pysus.api` interface. This affects only the download step; every analytical step downstream is unaffected. |
 
 Variables used:
 
@@ -59,7 +60,23 @@ jump against a country growing ~0.5%/year. Using it would create a spurious
 discontinuity in every rate series. Denominators here are census-anchored
 instead; see README §4.1.
 
-## 4. What is deliberately not here
+## 4. Verification without the microdata
+
+Steps 7-10 of the pipeline (`scripts/07_ypll_reference_ages.py` through
+`scripts/10_fig6_headline.py`) run entirely on the files in this directory and in
+`results/`, with no microdata and no download. A reviewer can therefore verify every
+statistical and YPLL claim in the repository immediately after cloning:
+
+```bash
+python scripts/09_review_tests.py
+```
+
+That script re-derives all six pooled age-standardised rates from
+`derived/deaths_by_geography_cause_year_age.csv` plus
+`population_denominators_2020_2024.csv`, and reconciles the aggregate YPLL values against the
+exact per-record ones in `results/premature_mortality_ypll.csv`.
+
+## 5. What is deliberately not here
 
 - Raw SIM microdata (downloaded at run time, `.gitignore`d).
 - Any name, date of birth, address, CNS number, or health-facility identifier.

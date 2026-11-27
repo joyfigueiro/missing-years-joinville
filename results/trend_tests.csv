@@ -1,0 +1,9 @@
+cause,geography,apc_pct_per_year,apc_ci_low,apc_ci_high,p_value,significant
+breast,JOINVILLE,-2.22,-9.4,5.54,0.6051995053812372,False
+breast,SC,4.87,3.08,6.7,0.01245251005174844,True
+breast,BRAZIL,3.63,2.82,4.45,0.002958744744028255,True
+cervix,JOINVILLE,14.52,-2.48,34.48,0.19679881607534672,False
+cervix,SC,5.33,3.53,7.15,0.00967028509030291,True
+cervix,BRAZIL,2.86,2.0,3.72,0.007070328685344582,True
+breast,JOINVILLE (SMR vs Brazil),-5.22,-12.05,2.14,0.1602803339143931,False
+cervix,JOINVILLE (SMR vs Brazil),11.62,-3.58,29.22,0.14113448789027233,False
