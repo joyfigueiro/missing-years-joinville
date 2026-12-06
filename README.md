@@ -423,6 +423,28 @@ $\operatorname{Var}(\log RR) = (SE_1/ASR_1)^2 + (SE_2/ASR_2)^2$, and indirect st
 exact Poisson limits on the observed count. **Confidence-interval overlap is not used as a test
 anywhere in this repository.**
 
+**Overlapping geographies.** Joinville is inside Santa Catarina, which is inside Brazil, so the two
+rates in every contrast share deaths and person-years. That variance expression is the one for
+independent rates, and its use needs to be justified rather than assumed. `scripts/11_rate_ratio_overlap.py`
+does two things. It states the direction of the error: positive covariance makes the true variance
+*smaller* than the independence expression, so the published tests are **conservative** — a
+significant difference stays significant. And it removes the overlap instead of modelling it, by
+rebuilding each contrast against the **complement** of Joinville (`SC excluding Joinville`,
+`Brazil excluding Joinville`), so the two rates compared have nothing in common. Result
+(`results/rate_ratio_overlap_sensitivity.csv`):
+
+| Contrast | As published (overlapping) | Against the complement | Shift | Conclusion |
+|---|---|---|---|---|
+| Breast, vs SC | 1.1725 (1.0492–1.3103), p = 0.0050 | 1.1902 (1.0645–1.3307), p = 0.0022 | +1.5 % | unchanged |
+| Breast, vs Brazil | 1.2533 (1.1267–1.3943), p = 3.3 × 10⁻⁵ | 1.2542 (1.1275–1.3953), p = 3.1 × 10⁻⁵ | +0.07 % | unchanged |
+| Cervix, vs SC | 0.9573 (0.7739–1.1840), p = 0.687 | 0.9539 (0.7707–1.1807), p = 0.665 | −0.4 % | unchanged |
+| Cervix, vs Brazil | 0.8951 (0.7290–1.0989), p = 0.290 | 0.8948 (0.7288–1.0986), p = 0.288 | −0.03 % | unchanged |
+
+The published table is left exactly as it was, because it is the table the manuscript cites. The
+sensitivity shows the approximation moves no point estimate by more than 1.5 % and flips no
+conclusion; the vs-SC breast contrast is the one that moves most, and it moves *away* from the null
+because Joinville's own high rate is part of the SC comparator.
+
 ### Documented assumptions
 
 1. C50/C53 as underlying cause reliably identifies these cancers; no multiple-cause (`LINHAII`)
@@ -504,6 +526,8 @@ python scripts/07_ypll_reference_ages.py
 python scripts/08_verify_ypll_reference_ages.py
 python scripts/09_review_tests.py        # rate ratios, SMRs, trends, exact-vs-approx YPLL
 python scripts/10_fig6_headline.py
+python scripts/11_rate_ratio_overlap.py  # overlap-aware sensitivity of the rate-ratio tests
+python scripts/12_small_cell_audit.py    # disclosure audit; exits 1 while a decision is open
 ```
 
 | Script | Purpose |
@@ -518,16 +542,20 @@ python scripts/10_fig6_headline.py
 | `08_verify_ypll_reference_ages.py` | Independent re-derivation of Addendum A |
 | **`09_review_tests.py`** | **NEW** — rate-ratio tests, SMRs, trend tests, exact-vs-approximate YPLL, verification log |
 | **`10_fig6_headline.py`** | **NEW** — the presentation headline figure |
+| **`11_rate_ratio_overlap.py`** | **NEW** — rebuilds the geography contrasts against the complement of Joinville, removing the shared deaths and person-years (Methods > Inference) |
+| **`12_small_cell_audit.py`** | **NEW** — small-cell disclosure audit; `--write-redacted` proposes a redacted copy without touching the original (Ethics) |
 
 **Environment.** Python ≥ 3.10. Dependencies are pinned in `requirements.txt`. No random seeds are
 needed: every calculation is deterministic and closed-form. No Monte Carlo, bootstrap or
 simulation is used anywhere in this repository.
 
-> **Dependency caveat.** `01_fetch_sim.py` uses the PySUS `pysus.online_data.SIM.download`
-> interface, which is the PySUS ≤ 0.2.x API, while `requirements.txt` pins `pysus>=1.0`. If the
-> download step fails on a fresh install, pin PySUS to the matching version or adapt the import to
-> the current `pysus.api` interface. This affects only the data-download step; every analytical
-> step downstream is unaffected, and steps 7–10 do not use PySUS at all.
+> **PySUS pin (resolved).** `01_fetch_sim.py` calls `pysus.online_data.SIM.download(uf, year)`,
+> which is the PySUS 0.x interface and returns a local file path. `requirements.txt` used to declare
+> `pysus>=1.0`, which contradicted the code; it now declares `pysus>=0.2,<1.0`, matching the
+> interface the script is written against. If that version will not install on your Python, the
+> script raises `PYSUS_HELP` with both options instead of an `ImportError`, and porting the single
+> function `find_parquet()` to the PySUS 1.x API is the only change needed. This affects only the
+> data-download step: the aggregate extract is committed, and steps 03 to 12 do not use PySUS.
 
 ### Verification
 
@@ -592,12 +620,32 @@ All three exit non-zero on failure. Current status: **16/16, all pass**, and **1
   SIM is public open data published by the Brazilian Ministry of Health; the working extract
   contains no names, dates of birth, addresses, CNS numbers or facility identifiers, and is not
   redistributed.
-- **Re-identification risk.** The smallest published cell is an age-group × year × cause count for
-  the whole municipality of Joinville (~313,000 women). No combination of published fields
-  identifies an individual, and no sub-municipal geography is published.
-- **No licence is asserted over any software in this repository.** No `LICENSE` file is included
-  because none has been authorised; the code is shared for review purposes only. Data remain under
-  their publishers' open-data terms.
+- **Re-identification risk — audited, not assumed.** `scripts/12_small_cell_audit.py` scans every
+  committed table and writes `results/small_cell_audit.csv`. Two things came out of it, and the
+  second is the one that mattered:
+
+  1. Two count cells hold a single death: race `Asian` (1) and race `Ignored` (1), in
+     `results/inequality_descriptives_joinville.csv`. Both are municipality-level aggregates over
+     five years in a city of ~313,000 women.
+  2. **The counts are not the disclosure.** The same rows report `median_age` and `pct_lt70` for a
+     group of one — and a median over one observation is not a median, it is that person's age at
+     death. `Asian, 1 death, median age 66.0` is very close to publishing *one Asian woman died of a
+     gynaecological cancer in Joinville, aged 66*, which is a much stronger identifier than the
+     count ever was.
+
+  The strongest mitigation in place is structural: **no sub-municipal geography is published
+  anywhere**, and no published field combination reaches below the municipality.
+  `scripts/12_small_cell_audit.py --write-redacted` writes a **proposed** redacted copy
+  (`results/inequality_descriptives_joinville_redacted.csv`) that blanks the derived statistics for
+  groups below 3 and leaves every count in place. It changes no headline number. The original file
+  is untouched, and the choice between the two belongs to the authors.
+- **Licensing.** The documentation, the aggregate tables in `data/` and `results/` and the figures
+  are licensed **CC BY 4.0** (`LICENSE`); the Python code is licensed **MIT** (`LICENSE-CODE`).
+  Neither licence covers the underlying source data: SIM records remain under the Ministry of
+  Health's own open-data terms and are not redistributed here. Attribution to SIM/DATASUS and to
+  IBGE is required when the aggregates are reused.
+  This licence choice was made when consolidating the repository and is recorded as an item for
+  the authors to confirm (`REVIEW_2026-11.md`, open items).
 
 ---
 
@@ -606,6 +654,11 @@ All three exit non-zero on failure. Current status: **16/16, all pass**, and **1
 > Braga, J. (2026). *Missing Years — Premature mortality from breast and cervical cancer in
 > Joinville, Brazil, 2020–2024.* GitHub repository, `missing-years-joinville`. Preliminary
 > evidence for the Missing Years project (Cities Deliver).
+
+**Which state of the repository a paper is citing.** Papers that cite this analysis should
+cite a commit, not "the repository". The state cited by the Generalized Epidemic
+Intelligence manuscript — with the file-to-claim map and a note on everything added since —
+is recorded in [`EVIDENCE_COMMIT.md`](EVIDENCE_COMMIT.md) (commit `fca6c929`).
 
 ---
 
@@ -616,6 +669,9 @@ missing-years-joinville/
 ├── README.md
 ├── PRESENTATION.md                              # 5-minute demo script and captions
 ├── REVIEW_2026-11.md                            # scientific review: issues, corrections, audit trail
+├── EVIDENCE_COMMIT.md                           # which commit a paper cites, and what changed since
+├── LICENSE                                      # CC BY 4.0 - documentation, aggregates, figures
+├── LICENSE-CODE                                 # MIT - every .py file
 ├── requirements.txt
 ├── .gitignore
 ├── data/
@@ -631,8 +687,11 @@ missing-years-joinville/
 │   ├── 07_ypll_reference_ages.py, 08_verify_ypll_reference_ages.py
 │   ├── 09_review_tests.py                       # NEW
 │   ├── 10_fig6_headline.py                      # NEW
+│   ├── 11_rate_ratio_overlap.py                 # NEW - overlap-aware sensitivity
+│   ├── 12_small_cell_audit.py                   # NEW - disclosure audit
 │   └── run_all.py
-├── results/
+├── results/                                     # incl. small_cell_audit.csv,
+│                                                #      rate_ratio_overlap_sensitivity.csv
 └── figures/
 ```
 

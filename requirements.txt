@@ -4,5 +4,13 @@ scipy>=1.10
 statsmodels>=0.14
 matplotlib>=3.7
 pyarrow>=14.0
-pysus>=1.0          # only needed for step 01 (SIM download);
-                    # 01_fetch_sim.py uses the PySUS <=0.2.x interface - see README
+# PySUS is needed only for step 01 (SIM download). The pin matches the interface that
+# scripts/01_fetch_sim.py is written against: pysus.online_data.SIM.download(uf, year),
+# the PySUS 0.x entry point that returns a local file path. Declaring pysus>=1.0 while
+# calling the 0.x interface was a contradiction; this pin resolves it.
+#
+# Caveat: PySUS 0.2.x may not install on Python 3.12. If it does not, port
+# scripts/01_fetch_sim.py to the PySUS 1.x API - it is one function, and it is the only
+# place in the repository that touches PySUS. Steps 03 to 12 run on the committed
+# aggregates and need no microdata at all.
+pysus>=0.2,<1.0
