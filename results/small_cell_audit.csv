@@ -1,0 +1,7 @@
+file,row_key,count,kind,column,geography,flagged,quoted_in_manuscript,note
+inequality_descriptives_joinville.csv,dimension=race | race=Asian,1,small count,deaths,JOINVILLE,True,True,count below the disclosure threshold of 5 in a sub-national geography
+inequality_descriptives_joinville.csv,dimension=race | race=Ignored,1,small count,deaths,JOINVILLE,True,True,count below the disclosure threshold of 5 in a sub-national geography
+inequality_descriptives_joinville.csv,dimension=race | race=Asian,1,statistic on <3 observations,median_age,JOINVILLE,True,True,median_age of a group of 1 equals an individual value and discloses it more directly than the count does
+inequality_descriptives_joinville.csv,dimension=race | race=Asian,1,statistic on <3 observations,pct_lt70,JOINVILLE,True,True,pct_lt70 of a group of 1 equals an individual value and discloses it more directly than the count does
+inequality_descriptives_joinville.csv,dimension=race | race=Ignored,1,statistic on <3 observations,median_age,JOINVILLE,True,True,median_age of a group of 1 equals an individual value and discloses it more directly than the count does
+inequality_descriptives_joinville.csv,dimension=race | race=Ignored,1,statistic on <3 observations,pct_lt70,JOINVILLE,True,True,pct_lt70 of a group of 1 equals an individual value and discloses it more directly than the count does

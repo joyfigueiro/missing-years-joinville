@@ -6,16 +6,41 @@ Raw microdata is NOT redistributed; only the aggregate extract is written.
 import os
 import numpy as np
 import pandas as pd
-from pysus.online_data.SIM import download as sim_download
 
 from common import ALL_UFS, YEARS, TARGET_UF, JOINVILLE_CODE, sim_age_to_years
 
 OUT = os.path.join("data", "derived", "_female_gynae_cancer_deaths.parquet")
 
 
+#: Message shown when the installed PySUS does not expose the entry point this script
+#: was written against. Kept as a module constant so the README and the error agree.
+PYSUS_HELP = (
+    "scripts/01_fetch_sim.py calls pysus.online_data.SIM.download(uf, year), which is the "
+    "PySUS 0.x interface and returns the path of a local file. The installed PySUS does "
+    "not provide it. Two ways forward: (a) install the interface this script expects, "
+    "`pip install \"pysus<1.0\"` (that is what requirements.txt declares), or (b) port "
+    "this one function to the PySUS 1.x API. Only this step is affected: the aggregate "
+    "extract is committed, and steps 3 to 12 do not use PySUS at all."
+)
+
+
 def find_parquet(uf: str, year: int):
-    from pysus.online_data.SIM import download as dl
-    return dl(uf, year)
+    """Return the local path of the SIM microdata for one UF-year.
+
+    The extraction behind this repository was produced with the PySUS 0.x interface,
+    where ``pysus.online_data.SIM.download(uf, year)`` returned a path. PySUS 1.x
+    replaced that entry point, so the import is guarded and a missing interface produces
+    the explanation above instead of an ImportError three frames deep in a loop over 135
+    UF-years.
+    """
+    try:
+        from pysus.online_data.SIM import download as dl
+    except ImportError as exc:          # pragma: no cover - depends on the environment
+        raise SystemExit(PYSUS_HELP) from exc
+    try:
+        return dl(uf, year)
+    except TypeError as exc:            # pragma: no cover - signature changed upstream
+        raise SystemExit(PYSUS_HELP) from exc
 
 
 def main() -> None:

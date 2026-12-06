@@ -1,0 +1,9 @@
+cause,contrast,specification,denominator,deaths_denominator,rr,rr_ci_low,rr_ci_high,z,p_value,significant_at_5pct
+breast,Joinville vs SC,overlapping (as published),"SC, including Joinville",3755,1.1725,1.0492,1.3103,2.807,0.004995573657221552,True
+breast,Joinville vs SC,disjoint (complement),SC excluding Joinville,3413,1.1902,1.0645,1.3307,3.058,0.002227981004253625,True
+breast,Joinville vs BRAZIL,overlapping (as published),"BRAZIL, including Joinville",96077,1.2533,1.1267,1.3943,4.154,3.262586505539789e-05,True
+breast,Joinville vs BRAZIL,disjoint (complement),BRAZIL excluding Joinville,95735,1.2542,1.1275,1.3953,4.167,3.080760232568888e-05,True
+cervix,Joinville vs SC,overlapping (as published),"SC, including Joinville",1209,0.9573,0.7739,1.184,-0.403,0.6871869221294833,False
+cervix,Joinville vs SC,disjoint (complement),SC excluding Joinville,1117,0.9539,0.7707,1.1807,-0.434,0.6646028040639247,False
+cervix,Joinville vs BRAZIL,overlapping (as published),"BRAZIL, including Joinville",34917,0.8951,0.729,1.0989,-1.059,0.2895234756690522,False
+cervix,Joinville vs BRAZIL,disjoint (complement),BRAZIL excluding Joinville,34825,0.8948,0.7288,1.0986,-1.062,0.2882210326295743,False
